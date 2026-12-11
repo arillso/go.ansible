@@ -4,7 +4,7 @@ Thank you for your interest in contributing! This document provides guidelines a
 
 ## Prerequisites
 
-- Go >= 1.27.4 (the `go` directive in `go.mod`)
+- Go >= 1.27.5 (the `go` directive in `go.mod`)
 - Git
 - [lefthook](https://github.com/evilmartians/lefthook) plus the tools its hooks call: Node.js (`npx`), yamllint,
   gitleaks >= 8.18 and actionlint
