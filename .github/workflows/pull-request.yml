@@ -22,13 +22,13 @@ permissions:
 
 jobs:
     go:
-        uses: arillso/.github/.github/workflows/ci-go.yml@2026-11-29
+        uses: arillso/.github/.github/workflows/ci-go.yml@2026-12-13
 
     lint:
-        uses: arillso/.github/.github/workflows/ci-lint.yml@2026-11-29
+        uses: arillso/.github/.github/workflows/ci-lint.yml@2026-12-13
 
     security-deps:
-        uses: arillso/.github/.github/workflows/security-deps.yml@2026-11-29
+        uses: arillso/.github/.github/workflows/security-deps.yml@2026-12-13
 
     # Single required check: runs the secret scan itself and fails when a job in
     # `needs` failed or was cancelled. Every job belongs in `needs`. The Claude
@@ -55,10 +55,10 @@ jobs:
 
             - name: Secret scan
               if: always()
-              uses: arillso/.github/actions/secret-scan@2026-12-11
+              uses: arillso/.github/actions/secret-scan@2026-12-13
 
             - name: Evaluate needs
               if: always()
-              uses: arillso/.github/actions/needs-gate@2026-12-11
+              uses: arillso/.github/actions/needs-gate@2026-12-13
               with:
                   needs: ${{ toJSON(needs) }}
